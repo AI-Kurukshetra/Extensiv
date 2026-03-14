@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Extensiv WMS Dashboard
 
-## Getting Started
+Production-ready Next.js 14 App Router starter for warehouse workflows with reusable CRUD pages, sidebar navigation, TailwindCSS, and Supabase-ready infrastructure.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js 14 (App Router)
+- TypeScript (strict mode)
+- TailwindCSS
+- Supabase client setup
+- Vercel deployment config
+
+## Folder Architecture
+
+```text
+src/
+  app/
+  components/
+  lib/
+  services/
+  types/
+  db/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Available Routes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `/login`
+- `/signup`
+- `/dashboard`
+- `/warehouses`
+- `/clients`
+- `/products`
+- `/locations`
+- `/inventory`
+- `/receiving`
+- `/orders`
+- `/picking`
+- `/shipments`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Each listed route includes:
 
-## Learn More
+- list view
+- create form
+- edit form
 
-To learn more about Next.js, take a look at the following resources:
+## Local Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open `http://localhost:3000`.
 
-## Deploy on Vercel
+## Supabase Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Copy `.env.example` to `.env.local`.
+2. Fill in:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+3. Apply schema from `src/db/schema.sql` in your Supabase project.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment (Vercel)
+
+1. Push this repository to GitHub/GitLab/Bitbucket.
+2. Import into Vercel.
+3. Add the environment variables from `.env.example`.
+4. Deploy. `vercel.json` and Next.js standalone output are already configured.
